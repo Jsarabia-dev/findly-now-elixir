@@ -1,0 +1,191 @@
+/**
+ * Findly Now Design Tokens
+ * Minimalist Neumorphic Design System
+ *
+ * Mobile-first, WCAG AA compliant, dark mode ready
+ */
+
+/* ============================================
+   COLOR TOKENS - Minimalist Light Palette
+   ============================================ */
+:root {
+  /* Base backgrounds - Simple white to light gray scale */
+  --bg: #ffffff;
+  --bg-elev: #f8f9fa;
+  --bg-surface: #f1f3f5;
+
+  /* Text colors - Simple black to gray scale */
+  --text: #495057;
+  --text-strong: #212529;
+  --muted: #868e96;
+
+  /* Brand color - Single primary */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+
+  /* Semantic colors - Minimal */
+  --success: #22c55e;
+  --error: #ef4444;
+  --lost: #ef4444;
+  --found: #22c55e;
+
+  /* UI elements - Subtle */
+  --border: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --shadow: rgba(0, 0, 0, 0.08);
+  --highlight: rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   COLOR TOKENS - Dark Mode DISABLED
+   ============================================ */
+/* DARK MODE COMMENTED OUT - Using light mode only
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a1a;
+    --bg-elev: #262626;
+    --bg-surface: #323232;
+    --text: #d4d4d4;
+    --text-strong: #fafafa;
+    --muted: #a3a3a3;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --success: #4ade80;
+    --error: #f87171;
+    --lost: #f87171;
+    --found: #4ade80;
+    --border: rgba(255, 255, 255, 0.06);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --shadow: rgba(0, 0, 0, 0.3);
+    --highlight: rgba(255, 255, 255, 0.05);
+  }
+}
+*/
+
+/* ============================================
+   SPACING SCALE
+   ============================================ */
+:root {
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 2.5rem;   /* 40px */
+  --space-8: 3rem;     /* 48px */
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', monospace;
+
+  /* Font sizes */
+  --fs-xs: 0.75rem;    /* 12px */
+  --fs-sm: 0.875rem;   /* 14px */
+  --fs-base: 1rem;     /* 16px */
+  --fs-lg: 1.125rem;   /* 18px */
+  --fs-xl: 1.25rem;    /* 20px */
+  --fs-2xl: 1.5rem;    /* 24px */
+  --fs-3xl: 1.875rem;  /* 30px */
+  --fs-4xl: 2.25rem;   /* 36px */
+
+  /* Line heights */
+  --lh-tight: 1.25;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.75;
+
+  /* Font weights */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+}
+
+/* ============================================
+   BORDER RADIUS
+   ============================================ */
+:root {
+  --r-sm: 0.25rem;   /* 4px */
+  --r-md: 0.5rem;    /* 8px */
+  --r-lg: 0.75rem;   /* 12px */
+  --r-xl: 1rem;      /* 16px */
+  --r-2xl: 1.25rem;  /* 20px - default neumorphic */
+  --r-3xl: 1.5rem;   /* 24px */
+  --r-pill: 9999px;  /* Full rounded */
+}
+
+/* ============================================
+   ELEVATION (Minimal Shadows)
+   ============================================ */
+:root {
+  /* Flat - no elevation */
+  --elev-0: none;
+
+  /* Subtle depth - cards at rest */
+  --elev-1: 0 1px 3px var(--shadow);
+
+  /* Raised - hover states */
+  --elev-2: 0 4px 12px var(--shadow);
+
+  /* Floating - modals/dialogs */
+  --elev-3: 0 8px 24px var(--shadow);
+
+  /* Inset - pressed/input states */
+  --inset: inset 0 2px 4px var(--shadow);
+
+  --inset-deep: inset 0 3px 6px var(--shadow);
+}
+
+/* ============================================
+   TRANSITIONS & TIMING
+   ============================================ */
+:root {
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --transition-slow: 300ms;
+
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ============================================
+   Z-INDEX SCALE
+   ============================================ */
+:root {
+  --z-base: 1;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+}
+
+/* ============================================
+   BREAKPOINTS (for reference)
+   ============================================ */
+/*
+  sm: 640px
+  md: 768px
+  lg: 1024px
+  xl: 1280px
+  2xl: 1536px
+*/
+
+/* ============================================
+   CONTAINER WIDTHS
+   ============================================ */
+:root {
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1536px;
+}

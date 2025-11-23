@@ -1,0 +1,434 @@
+/**
+ * Findly Now - Main Application CSS
+ * Minimalist Neumorphic Design System
+ */
+
+/* Import Tailwind */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* Import Design System */
+@import "./tokens.css";
+@import "./grid.css";
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: var(--lh-normal);
+    color: var(--text);
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-tight);
+    color: var(--text-strong);
+  }
+
+  h1 { font-size: var(--fs-4xl); }
+  h2 { font-size: var(--fs-3xl); }
+  h3 { font-size: var(--fs-2xl); }
+  h4 { font-size: var(--fs-xl); }
+  h5 { font-size: var(--fs-lg); }
+  h6 { font-size: var(--fs-base); }
+
+  /* Links */
+  a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-base) var(--ease-out);
+  }
+
+  a:hover {
+    color: var(--primary-hover);
+  }
+
+  /* Focus styles */
+  *:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--primary);
+    color: white;
+  }
+}
+
+/* ============================================
+   NEUMORPHIC COMPONENTS
+   ============================================ */
+@layer components {
+  /* Card */
+  .neumorphic-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--elev-1);
+    border-radius: var(--r-2xl);
+    transition: box-shadow var(--transition-base) var(--ease-out);
+  }
+
+  .neumorphic-card:hover {
+    box-shadow: var(--elev-2);
+  }
+
+  /* Button */
+  .neumorphic-button {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--elev-1);
+    border-radius: var(--r-2xl);
+    cursor: pointer;
+    font-weight: var(--fw-semibold);
+    transition: all var(--transition-base) var(--ease-out);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .neumorphic-button:hover:not(:disabled) {
+    box-shadow: var(--elev-2);
+    transform: translateY(-1px);
+  }
+
+  .neumorphic-button:active:not(:disabled) {
+    box-shadow: none;
+    transform: translateY(0);
+  }
+
+  .neumorphic-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Input */
+  .neumorphic-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-base);
+    color: var(--text);
+    transition: all var(--transition-base) var(--ease-out);
+    width: 100%;
+  }
+
+  .neumorphic-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    outline: none;
+  }
+
+  .neumorphic-input::placeholder {
+    color: var(--muted);
+  }
+
+  /* Select */
+  .neumorphic-select {
+    @apply neumorphic-input;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right var(--space-3) center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: var(--space-8);
+    appearance: none;
+  }
+
+  /* Textarea */
+  .neumorphic-textarea {
+    @apply neumorphic-input;
+    min-height: 120px;
+    resize: vertical;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+@layer utilities {
+  /* Text utilities */
+  .text-muted {
+    color: var(--muted);
+  }
+
+  .text-strong {
+    color: var(--text-strong);
+  }
+
+  /* Line clamp */
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Screen reader only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Touch optimization */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Scrollbar styling */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: var(--bg);
+    border-radius: var(--r-sm);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: var(--r-sm);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--text);
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading-shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    var(--bg) 4%,
+    var(--bg-elev) 25%,
+    var(--bg) 36%
+  );
+  background-size: 1000px 100%;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in var(--transition-base) var(--ease-out);
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up var(--transition-base) var(--ease-out);
+}
+
+/* ============================================
+   MOBILE-FIRST UTILITIES
+   ============================================ */
+@media (max-width: 640px) {
+  /* Ensure minimum touch target size on mobile */
+  button,
+  a.neumorphic-button,
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Better text readability on mobile */
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Card optimizations for mobile */
+  .neumorphic-card {
+    border-radius: var(--r-xl);
+  }
+
+  /* Ensure proper spacing on mobile */
+  .grid {
+    gap: 1rem;
+  }
+}
+
+/* Dashboard card specific styles */
+.dashboard-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Better image aspect ratios for mobile */
+@media (max-width: 640px) {
+  .aspect-\[4\/3\] {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 640px) {
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .neumorphic-card,
+  .neumorphic-button,
+  .neumorphic-input {
+    border: 2px solid var(--border-strong);
+  }
+}
+
+/* ============================================
+   PRINT STYLES
+   ============================================ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .neumorphic-card,
+  .neumorphic-button {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+
+  button,
+  .neumorphic-button {
+    display: none;
+  }
+}

@@ -1,0 +1,287 @@
+/**
+ * Findly Now Grid System
+ * 12-column responsive grid with mobile-first approach
+ */
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+/* Responsive container widths */
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: var(--container-2xl);
+  }
+}
+
+/* ============================================
+   12-COLUMN GRID
+   ============================================ */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+/* ============================================
+   SPAN UTILITIES
+   ============================================ */
+/* Mobile (default) - all full width */
+.span-1,  .span-2,  .span-3,  .span-4,
+.span-5,  .span-6,  .span-7,  .span-8,
+.span-9,  .span-10, .span-11, .span-12 {
+  grid-column: span 1 / span 1;
+}
+
+/* Desktop - actual spans */
+@media (min-width: 768px) {
+  .span-1  { grid-column: span 1 / span 1; }
+  .span-2  { grid-column: span 2 / span 2; }
+  .span-3  { grid-column: span 3 / span 3; }
+  .span-4  { grid-column: span 4 / span 4; }
+  .span-5  { grid-column: span 5 / span 5; }
+  .span-6  { grid-column: span 6 / span 6; }
+  .span-7  { grid-column: span 7 / span 7; }
+  .span-8  { grid-column: span 8 / span 8; }
+  .span-9  { grid-column: span 9 / span 9; }
+  .span-10 { grid-column: span 10 / span 10; }
+  .span-11 { grid-column: span 11 / span 11; }
+  .span-12 { grid-column: span 12 / span 12; }
+}
+
+/* ============================================
+   RESPONSIVE SPAN UTILITIES
+   ============================================ */
+/* Small screens */
+@media (min-width: 640px) {
+  .sm\:span-1  { grid-column: span 1 / span 1; }
+  .sm\:span-2  { grid-column: span 2 / span 2; }
+  .sm\:span-3  { grid-column: span 3 / span 3; }
+  .sm\:span-4  { grid-column: span 4 / span 4; }
+  .sm\:span-5  { grid-column: span 5 / span 5; }
+  .sm\:span-6  { grid-column: span 6 / span 6; }
+  .sm\:span-7  { grid-column: span 7 / span 7; }
+  .sm\:span-8  { grid-column: span 8 / span 8; }
+  .sm\:span-9  { grid-column: span 9 / span 9; }
+  .sm\:span-10 { grid-column: span 10 / span 10; }
+  .sm\:span-11 { grid-column: span 11 / span 11; }
+  .sm\:span-12 { grid-column: span 12 / span 12; }
+}
+
+/* Medium screens */
+@media (min-width: 768px) {
+  .md\:span-1  { grid-column: span 1 / span 1; }
+  .md\:span-2  { grid-column: span 2 / span 2; }
+  .md\:span-3  { grid-column: span 3 / span 3; }
+  .md\:span-4  { grid-column: span 4 / span 4; }
+  .md\:span-5  { grid-column: span 5 / span 5; }
+  .md\:span-6  { grid-column: span 6 / span 6; }
+  .md\:span-7  { grid-column: span 7 / span 7; }
+  .md\:span-8  { grid-column: span 8 / span 8; }
+  .md\:span-9  { grid-column: span 9 / span 9; }
+  .md\:span-10 { grid-column: span 10 / span 10; }
+  .md\:span-11 { grid-column: span 11 / span 11; }
+  .md\:span-12 { grid-column: span 12 / span 12; }
+}
+
+/* Large screens */
+@media (min-width: 1024px) {
+  .lg\:span-1  { grid-column: span 1 / span 1; }
+  .lg\:span-2  { grid-column: span 2 / span 2; }
+  .lg\:span-3  { grid-column: span 3 / span 3; }
+  .lg\:span-4  { grid-column: span 4 / span 4; }
+  .lg\:span-5  { grid-column: span 5 / span 5; }
+  .lg\:span-6  { grid-column: span 6 / span 6; }
+  .lg\:span-7  { grid-column: span 7 / span 7; }
+  .lg\:span-8  { grid-column: span 8 / span 8; }
+  .lg\:span-9  { grid-column: span 9 / span 9; }
+  .lg\:span-10 { grid-column: span 10 / span 10; }
+  .lg\:span-11 { grid-column: span 11 / span 11; }
+  .lg\:span-12 { grid-column: span 12 / span 12; }
+}
+
+/* Extra large screens */
+@media (min-width: 1280px) {
+  .xl\:span-1  { grid-column: span 1 / span 1; }
+  .xl\:span-2  { grid-column: span 2 / span 2; }
+  .xl\:span-3  { grid-column: span 3 / span 3; }
+  .xl\:span-4  { grid-column: span 4 / span 4; }
+  .xl\:span-5  { grid-column: span 5 / span 5; }
+  .xl\:span-6  { grid-column: span 6 / span 6; }
+  .xl\:span-7  { grid-column: span 7 / span 7; }
+  .xl\:span-8  { grid-column: span 8 / span 8; }
+  .xl\:span-9  { grid-column: span 9 / span 9; }
+  .xl\:span-10 { grid-column: span 10 / span 10; }
+  .xl\:span-11 { grid-column: span 11 / span 11; }
+  .xl\:span-12 { grid-column: span 12 / span 12; }
+}
+
+/* ============================================
+   FLEX UTILITIES
+   ============================================ */
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.flex-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1 1 0%;
+}
+
+.flex-auto {
+  flex: 1 1 auto;
+}
+
+.flex-none {
+  flex: none;
+}
+
+/* ============================================
+   GAP UTILITIES
+   ============================================ */
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-5 { gap: var(--space-5); }
+.gap-6 { gap: var(--space-6); }
+.gap-7 { gap: var(--space-7); }
+.gap-8 { gap: var(--space-8); }
+
+/* ============================================
+   CARD GRID (auto-fit pattern)
+   ============================================ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    gap: var(--space-6);
+  }
+}
+
+/* ============================================
+   MASONRY GRID (for media uploads)
+   ============================================ */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .masonry-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-4);
+  }
+}
+
+/* ============================================
+   SECTION SPACING
+   ============================================ */
+.section {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+}
+
+.section-sm {
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+
+.section-lg {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+
+@media (min-width: 768px) {
+  .section-lg {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}

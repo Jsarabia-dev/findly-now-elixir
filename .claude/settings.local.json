@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//private/tmp/**)",
+      "Bash('https://kmqzijlqnrmdbiojytmr.supabase.co/storage/v1/object/findly-media/test.txt' )",
+      "Bash(PGPASSWORD='jGMbpH8lbqG9KZmW' psql -h aws-1-us-east-1.pooler.supabase.com -U postgres.kmqzijlqnrmdbiojytmr -d postgres -c \"SELECT id, post_id, kind, public_url, storage_path FROM media_assets LIMIT 3;\" --no-psqlrc)",
+      "Bash(mix assets.build:*)",
+      "WebFetch(domain:hexdocs.pm)",
+      "WebFetch(domain:github.com)",
+      "WebSearch",
+      "Bash(mix deps.get:*)",
+      "Bash(mix phx.server:*)",
+      "Bash(mix run:*)",
+      "Bash(mix test:*)",
+      "Bash(mix format)",
+      "Bash(brew install:*)",
+      "Bash(exiftool:*)",
+      "Bash(convert:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(chromium:*)",
+      "Bash(mix compile:*)",
+      "WebFetch(domain:cookbook.openai.com)",
+      "Bash(MIX_ENV=test mix ecto.reset:*)",
+      "Bash(MIX_ENV=test mix ecto.migrate:*)",
+      "Bash(mix clean)",
+      "Bash(MIX_ENV=test mix run:*)"
+    ],
+    "deny": [],
+    "ask": [],
+    "env": {
+      "MAX_THINKING_TOKENS": "10000"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+# =============================================================================
+# Gigalixir Configuration File
+# =============================================================================
+# This file configures the Gigalixir deployment for Findly Now.
+# Place this file in the root of your repository.
+# =============================================================================
+
+# Elixir and Erlang versions
+elixir_version: 1.16.0
+erlang_version: 26.2
+
+# Node.js version for asset compilation
+node_version: 20.10.0
+
+# Phoenix application configuration
+phoenix_version: 1.7.10
+
+# Build configuration
+config:
+  # Use releases for better performance and smaller containers
+  use_releases: true
+
+  # Run migrations automatically on deploy
+  auto_migrate: true
+
+  # Health check endpoint
+  health_check_path: /health
+
+  # Timeout for health checks (in seconds)
+  health_check_timeout: 30
+
+# Build hooks - commands to run during build
+hooks:
+  pre_compile:
+    # Install hex and rebar
+    - mix local.hex --force
+    - mix local.rebar --force
+
+    # Get dependencies
+    - mix deps.get --only prod
+
+    # Compile dependencies
+    - mix deps.compile
+
+  compile:
+    # Compile assets
+    - cd assets && npm ci --production=false && npm run deploy && cd ..
+
+    # Generate static file digests
+    - mix phx.digest
+
+    # Compile the application
+    - mix compile
+
+  post_compile:
+    # Clean up build artifacts to reduce slug size
+    - rm -rf _build/prod/lib/*/priv/static/
+    - rm -rf assets/node_modules/
+
+# Runtime configuration
+run:
+  # Use Elixir releases
+  release: true
+
+  # Mix environment
+  mix_env: prod
+
+# Buildpack configuration
+buildpacks:
+  # Ensure we have all required buildpacks
+  - https://github.com/gigalixir/gigalixir-buildpack-ffmpeg.git
+  - https://github.com/HashNuke/heroku-buildpack-elixir.git
+  - https://github.com/gjaldon/heroku-buildpack-phoenix-static.git
+  - https://github.com/gigalixir/gigalixir-buildpack-releases.git
+
+# Asset configuration
+assets:
+  # Cache static assets for better performance
+  cache_manifest: priv/static/cache_manifest.json
+
+  # Compress assets
+  compress: true
+
+# Database configuration
+database:
+  # Pool size for database connections
+  pool_size: 2
+
+  # Enable SSL for database connections
+  ssl: true
+
+  # Statement timeout (in milliseconds)
+  statement_timeout: 15000
+
+# Logging configuration
+log:
+  # Log level (debug, info, warn, error)
+  level: info
+
+  # Include metadata in logs
+  metadata: all
+
+# Performance tuning
+performance:
+  # Garbage collection settings for better memory management
+  gc:
+    fullsweep_after: 20
+    min_heap_size: 233
+    min_bin_vheap_size: 46422
+
+  # Scheduler settings
+  schedulers:
+    online: 1
+    available: 1
+
+# =============================================================================
+# Notes:
+# =============================================================================
+# 1. This configuration is optimized for the free/hobby tier
+# 2. Adjust pool_size and scheduler counts when scaling to larger instances
+# 3. The buildpack order is important - don't change unless necessary
+# 4. For production, consider setting up custom domains and SSL certificates
+# =============================================================================
